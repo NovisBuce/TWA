@@ -1,0 +1,17 @@
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function formatDate(date: Date): string {
+  return date.toISOString().split('T')[0];
+}
+
+export function formatCurrency(value: number): string {
+  return new Intl.NumberFormat('cs-CZ', {
+    style: 'unit',
+    unit: 'calorie',
+  }).format(value);
+}

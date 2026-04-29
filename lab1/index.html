@@ -73,6 +73,8 @@
 
     // Bonus: Enter v textboxu také zobrazí text
     input.addEventListener("keydown", (e) => {
+        console.log('jakou jsem to stiskl klavesu' +e.key);
+        alert("stiskla klavesa "+e.key);
       if (e.key === "Enter") btn.click();
     });
   </script>

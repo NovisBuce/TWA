@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB 2 - Green Circle</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .circle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .green-circle {
+            width: 200px;
+            height: 200px;
+            background-color: #00aa00;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header, nav, .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        footer {
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="circle-container">
+        <div class="green-circle"></div>
+    </div>
+
+    <header>
+        <h1>Welcome to My Website</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Domů</a>
+        <a href="1.html">Úkol 1.</a>
+        <a href="2.html">Úkol 2.</a>
+        <a href="3.html">Úkol 3.</a>
+        <a href="4.html">Úkol 4.</a>
+    </nav>
+
+    
+    <footer>
+        <p>&copy; 2026 My Website. All rights reserved.</p>
+    </footer>
+</body>
+</html>

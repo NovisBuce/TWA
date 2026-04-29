@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidMeal(meal) {
+      return meal.name is string && meal.name.size() <= 200 &&
+             meal.calories is number && meal.calories >= 0 &&
+             meal.protein is number && meal.protein >= 0 &&
+             meal.carbs is number && meal.carbs >= 0 &&
+             meal.fat is number && meal.fat >= 0 &&
+             meal.date is string && meal.date.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             meal.userId is string && meal.userId == request.auth.uid;
+    }
+
+    match /meals/{mealId} {
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidMeal(request.resource.data);
+      allow update: if isSignedIn() && 
+                    resource.data.userId == request.auth.uid && 
+                    isValidMeal(request.resource.data) &&
+                    request.resource.data.userId == resource.data.userId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "Meal": {
+      "title": "Meal",
+      "description": "A meal record with nutritional data.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the meal" },
+        "calories": { "type": "number", "description": "Calories in kcal" },
+        "protein": { "type": "number", "description": "Protein in grams" },
+        "carbs": { "type": "number", "description": "Carbohydrates in grams" },
+        "fat": { "type": "number", "description": "Fat in grams" },
+        "date": { "type": "string", "format": "date", "description": "Date of the meal (YYYY-MM-DD)" },
+        "userId": { "type": "string", "description": "The UID of the user who owns this meal" }
+      },
+      "required": ["name", "calories", "protein", "carbs", "fat", "date", "userId"]
+    }
+  },
+  "firestore": {
+    "meals/{mealId}": {
+      "schema": "Meal",
+      "description": "Collection of meal records."
+    }
+  }
+}

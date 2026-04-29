@@ -1,0 +1,6 @@
+{
+  "name": "Plánovač jídelníčku & Kalorie",
+  "description": "Komplexní aplikace pro sledování stravy, kalorií a makroživin s dashboardem, grafy a exportem dat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
